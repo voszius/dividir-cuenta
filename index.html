@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dividir la cuenta · Gratis</title>
+<meta name="description" content="Reparte una cuenta entre amigos: quién pagó, cuánto y quién le transfiere a quién. Gratis, sin registro.">
+<meta name="theme-color" content="#070b16">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Dividir la cuenta">
+<meta property="og:description" content="Reparte una cuenta entre amigos: quién pagó, cuánto y quién le transfiere a quién. Gratis, sin registro.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://voszius.github.io/dividir-cuenta/">
+<meta property="og:image" content="https://voszius.github.io/dividir-cuenta/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dividir la cuenta">
+<meta name="twitter:description" content="Reparte una cuenta entre amigos: quién pagó, cuánto y quién le transfiere a quién. Gratis, sin registro.">
+<meta name="twitter:image" content="https://voszius.github.io/dividir-cuenta/og.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<a class="skip" href="#principal">Saltar al contenido</a>
+<div class="app">
+  <header class="head">
+    <div class="topbar">
+      <p class="kicker">Entre amigos · Gratis</p>
+    </div>
+    <h1>Que no quede nadie debiendo mal las cuentas</h1>
+    <p>Anota quiénes estaban y quién pagó cada cosa. Te decimos <b>los pagos justos</b>, con el menor número de transferencias.</p>
+    <p class="privacy">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span><b>Gratis, sin registro y sin claves.</b> Tus datos se quedan en tu celular. Nada se envía a nuestros servidores.</span>
+    </p>
+  </header>
+  <main id="principal" tabindex="-1">
+
+    <div class="grid">
+      <section class="card">
+        <h2>Quiénes están</h2>
+        <form class="form" id="p-form">
+          <div class="field">
+            <label for="pname">Nombre</label>
+            <input type="text" id="pname" maxlength="24" placeholder="Ej.: Ana" autocomplete="off">
+          </div>
+          <div class="actions"><button class="btn primary" type="submit">Agregar persona</button></div>
+        </form>
+        <div id="people" class="family" style="margin-top:12px"></div>
+        <h2 style="margin-top:22px">Gastos</h2>
+        <form class="form" id="e-form">
+          <div class="field">
+            <label for="edesc">¿Qué se pagó?</label>
+            <input type="text" id="edesc" placeholder="Ej.: Pizza" maxlength="40" autocomplete="off">
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="eamt">Valor</label>
+              <div class="money"><input type="text" id="eamt" inputmode="decimal" placeholder="90.000"></div>
+            </div>
+            <div class="field">
+              <label for="epayer">Lo pagó</label>
+              <select id="epayer"></select>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Se divide entre</span>
+            <div class="check" id="among"></div>
+            <span class="hint">Si no marcas a nadie, se divide entre todos.</span>
+          </div>
+          <div class="actions"><button class="btn primary" type="submit">Agregar gasto</button></div>
+        </form>
+        <ul class="debts" id="elist" style="margin-top:12px"></ul>
+      </section>
+      <section class="card" aria-live="polite">
+        <h2>Quién le transfiere a quién</h2>
+        <div id="settle"></div>
+        <div class="actions" style="margin-top:16px">
+          <button type="button" class="btn primary" id="btn-wa">Compartir por WhatsApp</button>
+          <button type="button" class="btn danger" id="btn-clear">Borrar todo</button>
+        </div>
+      </section>
+    </div>
+
+  </main>
+  <footer class="foot">
+    <nav class="family" aria-label="Otras herramientas gratis">
+      <a href="https://voszius.github.io/planificador-deudas/">Salir de deudas</a>
+        <a href="https://voszius.github.io/cotizador-envios-colombia/">Cotizar envíos</a>
+        <a href="https://voszius.github.io/liquidacion-laboral-colombia/">Liquidación laboral</a>
+        <a href="https://voszius.github.io/cuenta-de-cobro/">Cuenta de cobro</a>
+        <a href="https://voszius.github.io/precio-de-venta/">Precio de venta</a>
+        <a href="https://voszius.github.io/comprimir-imagenes/">Comprimir imágenes</a>
+        <a href="https://voszius.github.io/ciclos-de-sueno/">Ciclos de sueño</a>
+        <a href="https://voszius.github.io/catalogo-whatsapp/">Catálogo WhatsApp</a>
+        <a href="https://voszius.github.io/conversor-latam/">Convertir monedas</a>
+        <a href="https://voszius.github.io/calculadora-credito/">Créditos e intereses</a>
+        <a href="https://voszius.github.io/hoja-de-vida/">Hoja de vida</a>
+    </nav>
+    <p>Gratis para siempre · Tus datos se quedan en tu celular · Hecho por <a href="https://github.com/voszius">Kevin Prado</a> · <a href="https://github.com/voszius/dividir-cuenta">Código en GitHub</a></p>
+  </footer>
+</div>
+<script src="common.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
